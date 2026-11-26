@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chronova – Timeless. Simple. Elegant.</title>
+  <meta name="description" content="Chronova: a small, honest selection of watches from Seiko, G-Shock, Casio, Citizen and Orient.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#home">Chronova</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div>
+          <h1>Timeless. Simple. Elegant.</h1>
+          <p class="lead">Discover watches made for every moment.</p>
+          <a class="btn" href="#shop">Browse the shop</a>
+          <ul class="stats">
+            <li><strong data-to="5">5</strong> trusted brands</li>
+            <li><strong data-to="15">15</strong> watches</li>
+            <li><strong data-to="2520" data-prefix="PHP ">PHP 2,520</strong> and up</li>
+          </ul>
+        </div>
+        <!-- Decorative watch face; app.js sets the hands to your local time -->
+        <div class="watch" aria-hidden="true">
+          <span class="hand hand-h" id="hand-h"></span>
+          <span class="hand hand-m" id="hand-m"></span>
+          <span class="hand hand-s" id="hand-s"></span>
+          <span class="pin"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="track"><span>Seiko</span><span>G-Shock</span><span>Casio</span><span>Citizen</span><span>Orient</span><span>Seiko</span><span>G-Shock</span><span>Casio</span><span>Citizen</span><span>Orient</span></div></div>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <h2>About Chronova</h2>
+          <p>Chronova is for people who just want a good watch, not a lecture on movements and complications. Browse trusted brands side by side and find something you'll actually wear every day.</p>
+          <p>The selection is small and honest: five brands covering diving, daily wear, rugged use, digital simplicity, and classic automatic craftsmanship.</p>
+          <p class="note">This site is a web development project. It shows a store experience without a live payment system.</p>
+        </div>
+        <div>
+          <h3>Our brands</h3>
+          <dl class="brands">
+            <dt>Seiko</dt>
+            <dd>Founded in Tokyo in 1881. Known for reliability, in-house manufacturing, and popularizing quartz.</dd>
+            <dt>G-Shock</dt>
+            <dd>Casio's shock-resistant line since 1983, from tool watch to streetwear.</dd>
+            <dt>Casio</dt>
+            <dd>Useful technology at an accessible price since the 1970s.</dd>
+            <dt>Citizen</dt>
+            <dd>Solar-powered Eco-Drive since 1976. Charges from any light, no battery changes.</dd>
+            <dt>Orient</dt>
+            <dd>In-house automatic movements since 1950, a favorite first automatic.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SHOP (cards are built from the PRODUCTS list in app.js) ===== -->
+    <section class="section" id="shop">
+      <div class="wrap">
+        <h2>Shop all watches</h2>
+        <p>Pick a style to filter the list, then open any watch for its full details.</p>
+        <div class="tiles" id="tiles" role="group" aria-label="Filter watches by style"></div>
+        <div class="tools">
+          <label><span class="sr">Search watches</span><input id="search" type="search" placeholder="Search brand or model" autocomplete="off"></label>
+          <label><span class="sr">Sort watches</span><select id="sort"><option value="default">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">New arrivals first</option></select></label>
+        </div>
+        <p class="status" id="filter-status" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden><p></p><button class="btn-line" id="reset" type="button">Clear filters</button></div>
+        <noscript><p>Turn on JavaScript to browse the catalog.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="wrap faq">
+        <h2>Buying questions</h2>
+        <details>
+          <summary>Automatic, quartz or solar: what's the difference?</summary>
+          <p>Automatic watches are mechanical and wind themselves from wrist movement. Quartz watches run on a battery and stay very accurate. Solar (Eco-Drive and Tough Solar) watches charge from any light, so there is no battery to replace.</p>
+        </details>
+        <details>
+          <summary>What does water resistance really mean?</summary>
+          <p>Around 30 to 50 m means splashes and rain only. 100 m is fine for swimming. 200 m and up is made for diving, and "diver's" watches are tested to a recognized standard. Always check the rating before you get a watch wet.</p>
+        </details>
+        <details>
+          <summary>How do I buy a watch?</summary>
+          <p>Open a watch, choose a quantity, press "Send inquiry", and send the email that opens. We reply with availability, payment, and delivery or pickup options.</p>
+        </details>
+        <details>
+          <summary>What do the Lazada and Shopee buttons do?</summary>
+          <p>Where we could verify a listing for the exact same model number, the watch page has a Buy on Lazada or Buy on Shopee button that opens it. If a button says "Verified listing unavailable", we could not confirm an exact match, so we do not link to a similar watch. Marketplace sellers and prices differ from ours, so check the seller and warranty before you pay.</p>
+        </details>
+        <details>
+          <summary>Can I pay on this website?</summary>
+          <p>No. This site has no online checkout. All purchases are arranged through an inquiry.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <h2>Contact us</h2>
+        <p>Have a question about a watch, or want to inquire about a piece from the catalog? Reach out.</p>
+        <ul class="contact-list">
+          <li><a href="mailto:KULTONIRENE@gmail.com">KULTONIRENE@gmail.com</a></li>
+          <li><a href="tel:09123456789">09123456789</a></li>
+          <li>TikTok: KULTONIRENE</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p> &copy; 2026 Chronova. A student web development project.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">&uarr;</button>
+
+  <!-- ===== WATCH DETAILS (filled in by app.js) ===== -->
+  <dialog id="detail" aria-labelledby="dlg-title">
+    <button class="close" id="dlg-close" type="button" aria-label="Close details">&times;</button>
+    <div class="dlg-body" id="dlg-body"></div>
+  </dialog>
+</body>
+</html>
