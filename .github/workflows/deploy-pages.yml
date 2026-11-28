@@ -34,8 +34,6 @@ jobs:
             index.html
             app.js
             style.css
-            .nojekyll
-          include-hidden-files: true
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
