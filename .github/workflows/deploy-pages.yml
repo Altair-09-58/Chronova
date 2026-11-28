@@ -30,10 +30,7 @@ jobs:
       - name: Upload static files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            app.js
-            style.css
+          path: .
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
